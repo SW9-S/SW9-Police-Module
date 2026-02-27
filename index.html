@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SW9 Police Module</title>
+
+<!-- Open Graph (Discord, Facebook, Telegram previews) -->
+<meta property="og:title" content="قوانين مدينة SW9" />
+<meta property="og:description" content="مرحباً بك في SW9 Police Module – أول مود واقعي يحاكي الشرطة السعودية بالكامل" />
+<meta property="og:image" content="https://cdn.salla.sa/ZYxegl/G5xiZt4ywYPZDsMwPx1g9iC5pXIpYB1yBXwscthH.png" />
+<meta property="og:url" content="https://sw9sa.com/" />
+<meta property="og:type" content="website" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="قوانين مدينة SW9" />
+<meta name="twitter:description" content="مرحباً بك في SW9 Police Module – أول مود واقعي يحاكي الشرطة السعودية بالكامل" />
+<meta name="twitter:image" content="https://cdn.salla.sa/ZYxegl/G5xiZt4ywYPZDsMwPx1g9iC5pXIpYB1yBXwscthH.png" />
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma;
+  background: linear-gradient(135deg,#02140c,#063d22,#02140c);
+  color:white;
+  overflow-x:hidden;
+}
+
+.welcome{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: radial-gradient(circle,#0f5132,#000);
+  transition: opacity 0.8s ease;
+}
+
+.welcome img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  margin-bottom:20px;
+  object-fit:cover;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+button{
+  padding:15px 40px;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+  background:#00ff88;
+  color:#002b17;
+  transition: transform 0.3s;
+}
+button:hover{
+  transform: scale(1.1);
+}
+
+.container{
+  display:none;
+  padding:40px 10px;
+  max-width:1200px;
+  margin:auto;
+  transition: opacity 0.8s ease;
+}
+
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  align-items:center;
+  margin-top:40px;
+}
+
+.card, .rules {
+  width: 98%;
+  max-width: 900px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  color:white;
+  padding:25px 30px;
+  border-radius:15px;
+  font-size:18px;
+  font-weight:bold;
+  text-align:right;
+  box-sizing:border-box;
+  margin:10px auto;
+  cursor:pointer;
+  transition: all 0.5s ease;
+  border:1px solid rgba(255,255,255,0.2);
+}
+.card:hover{
+  background: rgba(0,255,136,0.2);
+  transform: scale(1.02);
+}
+
+.rules{
+  display:none;
+  line-height:2;
+  white-space:pre-line;
+}
+
+h2{color:#00ff88;}
+
+.storebox{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap: wrap;
+}
+
+.pay{
+  background: rgba(0,138,60,0.5);
+  padding:15px 25px;
+  border-radius:15px;
+  text-align:center;
+  font-weight:bold;
+  width:120px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition: all 0.3s ease;
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.pay img{
+  max-height:40px;
+  transition: transform 0.3s;
+}
+
+.pay img:hover{
+  transform: scale(1.15);
+  box-shadow: 0 8px 25px rgba(0,255,136,0.6);
+}
+
+a.store-button{
+  display:block;
+  width:200px;
+  margin:20px auto;
+  padding:15px 30px;
+  border-radius:12px;
+  background: linear-gradient(135deg,#00ff88,#0b8a3c);
+  color:#002b17;
+  font-weight:bold;
+  font-size:18px;
+  text-align:center;
+  text-decoration:none;
+  transition: all 0.3s;
+}
+a.store-button:hover{
+  background: linear-gradient(135deg,#00ffcc,#0bff88);
+  transform: scale(1.05);
+}
+
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:#00ff88;
+  margin:30px 0 10px 0;
+}
+
+/* Fade سلس للأقسام */
+.rules, .container{
+  opacity:0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.rules.show, .container.show{
+  opacity:1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="welcome" id="welcome">
+<img src="https://cdn.salla.sa/ZYxegl/G5xiZt4ywYPZDsMwPx1g9iC5pXIpYB1yBXwscthH.png" alt="SW9 Logo">
+<h1>مرحباً بك في SW9 Police Module</h1>
+<p>أول مود واقعي يحاكي الشرطة السعودية بالكامل من الأوفلاين إلى الأونلاين</p>
+<button onclick="enter()">دخول</button>
+</div>
+
+<div class="container" id="main">
+<h1 style="text-align:center">قوانين مدينة SW9</h1>
+
+<div class="menu">
+  <div class="card" onclick="show('r1')">قوانين الداخلية</div>
+  <div class="card" onclick="show('r2')">الرقابة والتفتيش</div>
+  <div class="card" onclick="show('r3')">القوانين العسكرية</div>
+  <div class="card" onclick="show('r4')">القوانين العامة</div>
+  <div class="card" onclick="show('r5')">قوانين الديسكورد</div>
+  <div class="card" onclick="show('video')">شرح المدينة</div>
+  <div class="card" onclick="show('store')">المتجر</div>
+</div>
+
+<div id="r1" class="rules">
+قوانين الداخلية
+
+[1] يجب على جميع منسوبي ادارة الشرطة احترام جميع المواطنين والوظائف الحكومية الأخرى  
+
+[2] الجدية في العمل وعدم أخذ الوظيفة على محمل كوميدي وتقّمص شخصية العسكري لأبعد حد 
+
+[3] يسمح لرجل الأمن بتفتيش مركبة الشخص في المواقع الجنائية أو البلاغات أو التعميم  
+
+[4] قبل إرسال الشخص للسجن يجب تفتيشه وأخذ جميع الأدوات الإجرامية  
+
+[5] يمنع تفتيش اي مواطن الا في حالات الأشتباه مثل [ لبس القناع ] يجب الاستماع الى المواطن في حال له سبب مقنع يجب على المواطن ازالته ان لزم الأمر
+
+[6] يمنع رفع السلاح الناري على المواطن بدون سبب مقنع  
+
+[7] لا يحق لك مشاركة القوانين و العهده العسكريه لأي من كان  سواء مواطن او الوظائف الحكوميه الاخرى 
+
+[8] يمنع إسقاط أي مواطن أعزل  
+
+[9] يجب على أفراد الأمن تقدير الحياة  
+
+[10] يمنع كلبشة المواطن دون وجه حق ويجب إفصاح عن سبب القبض 
+
+[11] يمنع الشتم أو مضايقة أي لاعب  
+
+[12] ممنوع عصيان أوامر الرتب العليا  
+
+[13] في حال المطاردة يجب عليك عدم الصدم و الحفاظ على حياتك و ترك مسافة بينك و بين الهارب بسيطة  
+
+[14] مدة التحقيق مع المواطن لا تتعدى 20 دقيقة  
+
+[15] ممنوع منعا باتاّ  المباشره في الميدان دون دخول موجه قطاعك داخل العبه مثال ( 4 - 5 - 9 .. الخ ) 
+
+تنويه: القوانين قابلة للتعديل، تجاهلك للقانون لا يعفيك من العقوبة
+</div>
+
+<div id="r2" class="rules">
+تعريف الرقابة والتفتيش
+
+الرقابة : هم اشخاص من افراد الادارة العليا للسيرفر يكونو متخفين بين المواطنين لمراقبة جميع السيناريوهات والتجمعات وضبط المخالفين لدستور المدينة او الانظمة العامة
+
+1 - يمنع منعا باتا التواصل مع الرقابة لأي سبب  
+
+2 - أي أسلوب غير لائق مع المراقب يعرضك للباند  
+
+3 -  في حال حصلت لك مشكله .. تطلب ضبط اداري المراقب لا يطلب نهائيا
+
+4 - لا يحق انتحال شخصية الرقابة وعقوبتها باند نهائي  
+
+5 - يمنع سرقة ممتلكات الرقابة وعقوبتها باند نهائي  
+
+6 - الرقابي يحق له محاسبة أي مواطن
+</div>
+
+<div id="r3" class="rules">
+القوانين العسكرية
+
+1. تغير اسمك في الراديو حسب الكود العسكري  
+
+2. عدم قطع الإشارة بدون حالة  
+
+3. عدم اطلاق النار على المواطن الا في حال بادرك المواطن بإطلاق النار
+
+4. عدم تصويب السلاح على المواطن في حال المواطن ما عليه حاله جنائيه 
+
+5. يمنع الصدم الاحترافي اقل من 5 دقايق من المطاردة وكذلك الا في حال سمح لك مركز العمليات 
+
+6 -  الصدم الاحترافي هو عبارة عن صدمة وحدة احترافية تقلب المركبة وليس اكثر من صدمة 
+
+7 - عدم استيقاف مركبة او مباشرة اي بلاغ او اي حالة بدون اذن مركز العمليات
+
+8 - لا يحق لمركبات السيدان طلوع الفرود ( الجبال )
+
+9 -  بين كل بلاغ وبلاغ 5 ثواني اقل شي مهما كانت الحالة 
+
+10 - عدم التوجه للمركز بدون اذن مركز العمليات حتى اذا انتهى وقت استلامك  
+
+11 - يمنع مطاردة مركبة اكثر من 3 دوريات 
+
+12 -  في حال لاحظة اي مخالفة سواء عسكري او مواطن لا يحق لك ان تشتكي بدون داش كام ( التصوير )
+
+13 - لا يحق لك استيقاف المركبة من الامام الا في حال عدم وجود لوحة خلفية  
+
+14 - يمنع تشغيل الونان ( الصوت ) في المطاردة فقط السفتي 
+
+15 - يمنع استخراج مركبة الضباط ويمنع تظليل المركبة فقط التظليل مسموح للضباط والوحدات السرية 
+
+16 -  لا يسمح بعمل اصطفاف عسكري الا من رتبة ملازم وفوق 
+
+17 - في حال الحالة يوجد فيها اطلاق النار يحق لك تشغيل الونان ( الصوت )
+
+18 - -لايسمح لك عمل اصطفاف الا في حالة كانت رتبتك من ملازم ومافوق في حال المخالفة سيتم كسر رتبتك واحالتك للشرطة العسكرية
+
+19 - يمنع تفتيش المواطن و هو ميت او مصادرة  الاغارض 
+
+اتمنى من العموم الالتزام بالقوانين مهما كانت رتبتك
+
+ اهمالك ل الانظمة و القوانين لا تعفيك من العقوبة
+</div>
+
+<div id="r4" class="rules">
+القوانين العامة
+
+1 - يمنع نشر الحسابات والسيرفرات  
+
+2 - يمنع الأسماء المسيئة  
+
+3 - يمنع الصور المسيئة  
+
+4 - يمنع التحدث بالسياسة والدين  
+
+5 - يمنع إزعاج الإدارة  
+
+6 - يمنع نشر معلوماتك الشخصية  
+
+7 - يمنع العنصرية
+</div>
+
+<div id="r5" class="rules">
+قوانين الديسكورد
+
+1 - يمنع , التواجد في سيرفر معادي او سيرفر مود شرطة اخر
+
+2 - يمنع السب أو الشتم منعاً باتاً أو التلفظ بألفاظ نابية
+
+3 -  يمنع التعرض للمواضيع العُنصرية , الدينية , العرقية , القبلية
+
+4 - يمنع إزعاج الإدارة بطلب رتبة أو ما شابه
+
+5 - يمنع استخدام كرت الصوت أو برامج تغيير الأصوات
+
+6 -  يمنع تعدد الحسابات أو إنشاء حسابات وهمية
+
+7 -  يمنع نشر الروابط الوهمية أو روابط الباتشات
+
+8 - يمنع السبام بجميع أنواعه الشات العام أو غير ذالك
+
+9 - يمنع نشر الروابط الوهمية أو روابط الباتشات
+
+10 -  يمنع استغلال الأخطاء أو الثغرات داخل السيرفر
+
+11 - عدم إزعاج الإدارة بتكرار المنشن 
+
+12 - يمنع سب الأعراض أو الأهل بأي شكل من الأشكال
+
+13 - يمنع إرسال الصور أو المقاطع المخلة بالأدب
+ 
+14 - يمنع البيع أو الشراء بجميع أنواعه داخل السيرفر
+
+15 - يمنع النشر في السيرفر بجميع أنواعه
+ 
+16 - يمنع التحدث بالمواضيع السياسية أو الأمور المثيرة للجدل
+
+17-يجب احترام جميع الأعضاء وعدم السخرية منهم أو التقليل منهم.
+
+إهمالك لقراءة القوانين لا يعفيك من العقوبة ويعرضك للباند فورا 
+
+
+</div>
+
+<div id="video" class="rules">
+<h2>شرح المدينة</h2>
+<p id="sw9-desc">
+SW9 هو سيرفر رول بلاي واقعي عالي الجودة يحاكي عمل الشرطة السعودية بشكل كامل. يقدم تجربة محاكاة دقيقة من الأوفلاين إلى الأونلاين، تشمل الإجراءات الأمنية، التفتيش، المطاردات، والتعامل مع المواطنين بطريقة واقعية تماماً.
+</p>
+<iframe id="video-frame" width="100%" height="450"
+src="https://www.youtube.com/embed/07q8XNzuzNM"
+allowfullscreen style="border-radius:15px; margin-top:10px;"></iframe>
+</div>
+
+<div id="store" class="rules">
+<h2 style="text-align:center; font-size:28px; margin-bottom:10px; color:white; font-weight:bold;">متجر SW9</h2>
+<h3 style="text-align:center; color:white; font-size:22px; margin-bottom:15px; text-shadow:0 0 6px #000;">طرق الدفع المتوفرة</h3>
+<div class="storebox">
+  <div class="pay"><img src="https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=58,height=58,onerror=redirect,format=auto/images/payment/mada_mini.png" alt="Mada"></div>
+  <div class="pay"><img src="https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=58,height=58,onerror=redirect,format=auto/images/payment/credit_card_mini.png" alt="Visa"></div>
+  <div class="pay"><img src="https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=58,height=58,onerror=redirect,format=auto/images/payment/bank_mini.png" alt="Bank"></div>
+  <div class="pay"><img src="https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=58,height=58,onerror=redirect,format=auto/images/payment/stc_pay_mini.png" alt="STC Pay"></div>
+  <div class="pay"><img src="https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=58,height=58,onerror=redirect,format=auto/images/payment/apple_pay_mini.png" alt="Apple Pay"></div>
+</div>
+<a href="https://sw9sa.com/" class="store-button" target="_blank" style="margin-top:25px;">الدخول إلى المتجر</a>
+</div>
+
+<div class="footer">احمد الحربي – SW9</div>
+
+<script>
+let sections = ["r1","r2","r3","r4","r5","video","store"];
+let currentIndex = sections.indexOf("video");
+
+function enter(){
+  const welcome = document.getElementById("welcome");
+  const main = document.getElementById("main");
+  welcome.style.opacity=0;
+  setTimeout(()=>welcome.style.display="none", 800);
+  main.style.display="block";
+  setTimeout(()=>main.classList.add("show"), 50);
+  show('video');
+}
+
+function show(id){
+  document.querySelectorAll(".rules").forEach(e=>{
+    e.classList.remove("show");
+    e.style.display="none";
+  });
+  const el = document.getElementById(id);
+  el.style.display="block";
+  setTimeout(()=>el.classList.add("show"), 50);
+  currentIndex = sections.indexOf(id);
+}
+</script>
+
+</body>
+</html>
